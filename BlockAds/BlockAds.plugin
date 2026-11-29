@@ -4386,6 +4386,50 @@ AND,((DOMAIN-SUFFIX,cupid.iqiyi.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,afp.iqiyi.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,ad.m.iqiyi.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,static-s.iqiyi.com),(PROTOCOL,QUIC)),REJECT
+
+# ===== 合并补充 v3：补全其余广告联盟配置/素材域的 QUIC 拦截 =====
+# 这些域在 [Rule] 被 REJECT 但未进 [MITM] 列表，QUIC 回退保护不生效 → 走 QUIC 会绕过。
+# 只补明确广告配置/素材/SDK 域（排除日志/统计/推送/视频业务域，避免误伤正常功能）。
+# --- 穿山甲/字节广告 ---
+AND,((DOMAIN,bds.snssdk.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,pangolin.snssdk.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,lf-ad-ies.bytecdn.cn),(PROTOCOL,QUIC)),REJECT
+# --- 优量汇/腾讯广告（gdt.qq.com 后缀已覆盖 c2/t/v/v2/win 等子域）---
+AND,((DOMAIN-SUFFIX,gdt.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,sdk.e.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,tmead.y.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,tmeadbak.y.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,tmeadcomm.y.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,pgdt.gtimg.cn),(PROTOCOL,QUIC)),REJECT
+# --- 快手广告 ---
+AND,((DOMAIN,gdfp.gifshow.com),(PROTOCOL,QUIC)),REJECT
+# --- AnyThink / 聚合广告 ---
+AND,((DOMAIN,adx-os.bridgeturbo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,adx-bj.anythinktech.com),(PROTOCOL,QUIC)),REJECT
+# --- 第三方广告平台 ---
+AND,((DOMAIN,adx.adtaipo.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,adx.kuaiyiad.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,adreport.adtianmai.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,adxapi.readgps.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,t.fanglinad.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,trk1.17admob.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,nfy.slyxmobi.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,api.mobrtb.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,ssp.maplehaze.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,iadmatapk.nosdn.127.net),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,adukwai.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,lnk0.com),(PROTOCOL,QUIC)),REJECT
+# --- 天幕/杯子广告 ---
+AND,((DOMAIN,sdk.tianmu.mobi),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,tracker.tianmu.mobi),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,sdk.beizi.biz),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,api-htp.beizi.biz),(PROTOCOL,QUIC)),REJECT
+# --- admobile 广告平台 ---
+AND,((DOMAIN-SUFFIX,admobile.top),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,monitor.ssp.admobile.top),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,sdk.ssp.admobile.top),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,ax.admobile.top),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,jump.admobile.top),(PROTOCOL,QUIC)),REJECT
 [Rewrite]
 # >>>>>>>>>>>>>>> ✅ 0 ✅ <<<<<<<<<<<<<<
 
