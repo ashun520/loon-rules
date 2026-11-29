@@ -76,12 +76,35 @@ git 历史里每一版都在，用户说"回退到上一版"就 `git revert` / `
 
 若用户再报百度网盘开屏：先让用户在 Loon 仪表搜 `buy/ad/conf` 看 mode 是否为 0；若为 0 仍播广告 = 有新链路，要新 HAR。
 
+## 五之二、酷安开屏/热启动插屏链路（TanX，HAR 实证 2026-11-29）
+
+现象：冷启动无广告，但刷一会→切后台 10 分钟→切回，出现**黑/白底 + 倒计时 4 秒 + "广告"角标**的插屏（素材加载失败但广告位逻辑在跑）。
+
+实证（HAR）：热启动那刻发出
+`POST https://sdk-config.tanx.com/requestConfigV2`，请求体解码为
+`app_name:酷安, package_name:com.coolapk.app, sdk_version:3.7.32` —— **阿里 TanX 广告 SDK**。
+素材域名 `ossgw.alicdn.com/creatives-assets` 已被既有规则拦（故黑屏），但 TanX 广告位仍调度。
+
+修复：插件内三条 TanX 规则原为注释状态，已启用：
+```
+DOMAIN-SUFFIX, tanx.com, REJECT
+DOMAIN-SUFFIX, atanx.alicdn.com, REJECT
+DOMAIN-SUFFIX, atanx2.alicdn.com, REJECT
+```
+（`tanx.com` 后缀覆盖 sdk-config/mapi 等全部 TanX 子域；atanx* 是广告素材 CDN。）
+
+注意：静态域名拦截只能阻止**再次拉取**；已缓存的广告需清一次酷安缓存/重装才消失。
+酷安另有官方免开屏：设置→实验室→「7天免开屏广告特权」（备用方案）。
+若清理后仍出现，抓"切回 App 那一刻"的 HAR，重点看 `sdk-config.tanx.com`、`mapi.tanx.com`、`atanx*.alicdn.com`。
+
 ## 六、版本历史
 
 | commit | 内容 |
 |---|---|
 | `4cd76e2` | 审计修复 6 项：补 buy/ad/conf jq、afdconf 改 jq、hostname 粘连修复、iqiyi 笔误、去重 158 行、删死规则 |
 | `1cefda0` | 首次合并三插件生成 BlockAds.plugin |
+| `aaeef38` | 修复热启动插屏：广告联盟(穿山甲/优量汇/快手)改走 adsense.js 返回无广告错误码防兜底；补 is.snssdk.com |
+| 本次 | 启用 TanX 三条拦截规则（tanx.com / atanx.alicdn.com / atanx2.alicdn.com），修复酷安热启动开屏 |
 
 ## 七、用户环境备注
 

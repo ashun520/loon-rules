@@ -275,8 +275,8 @@ DOMAIN-SUFFIX, jump.luna.58.com, REJECT
 # DOMAIN-SUFFIX, afp.alicdn.com, REJECT
 # DOMAIN-SUFFIX, afpmm.alicdn.com, REJECT
 # DOMAIN-SUFFIX, asearch.alicdn.com, REJECT
-# DOMAIN-SUFFIX, atanx.alicdn.com, REJECT
-# DOMAIN-SUFFIX, atanx2.alicdn.com, REJECT
+DOMAIN-SUFFIX, atanx.alicdn.com, REJECT
+DOMAIN-SUFFIX, atanx2.alicdn.com, REJECT
 # DOMAIN-SUFFIX, gen.alicdn.com, REJECT
 # DOMAIN-SUFFIX, gma.alicdn.com, REJECT
 # DOMAIN-SUFFIX, nbsdk-baichuan.alicdn.com, REJECT
@@ -305,7 +305,7 @@ DOMAIN-SUFFIX, jump.luna.58.com, REJECT
 # DOMAIN-SUFFIX, crm-eve.b2b.alibaba-inc.com, REJECT
 # DOMAIN-SUFFIX, huichuan-mc.sm.cn, REJECT
 # DOMAIN-SUFFIX, image.zzd.sm.cn, REJECT
-# DOMAIN-SUFFIX, tanx.com, REJECT
+DOMAIN-SUFFIX, tanx.com, REJECT
 # DOMAIN-SUFFIX, mmstat.com, REJECT
 # DOMAIN-SUFFIX, ac.mmstat.com, REJECT
 # DOMAIN-SUFFIX, go.mmstat.com, REJECT
