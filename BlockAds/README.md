@@ -97,6 +97,26 @@ DOMAIN-SUFFIX, atanx2.alicdn.com, REJECT
 酷安另有官方免开屏：设置→实验室→「7天免开屏广告特权」（备用方案）。
 若清理后仍出现，抓"切回 App 那一刻"的 HAR，重点看 `sdk-config.tanx.com`、`mapi.tanx.com`、`atanx*.alicdn.com`。
 
+## 五之三、爱奇艺热启动插屏（黑屏+读秒）根因（2026-11-29）
+
+现象：冷启动无广告；刷一会→切后台几分钟→切回，弹"无画面+正常读秒"的插屏。
+
+**根因（代码级已确认）**：爱奇艺开屏/插屏配置接口是 `(kjp|t7z).cupid.iqiyi.com/mixer`，
+`cnftp.js` 本来就会在该接口的响应里删除 `adSlots` / `splashLottieFile` / `splashUiConfig`。
+但综合插件曾把 `cupid.iqiyi.com` 整后缀 REJECT —— 请求根本到不了 MITM，**改写成了死代码**，
+App 于是回退到本地缓存的插屏配置 → 黑屏+读秒。**这正是 README 第一条大忌（配置接口绝不能 REJECT）。**
+
+修复：
+```
+DOMAIN, kjp.cupid.iqiyi.com, DIRECT     # 放行给 MITM 由 cnftp.js 改写
+DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJECT 之前）
+# 其余 cupid 子域(api.cupid/msga.cupid 等)仍 REJECT
+```
+另补可莉的 App 级广告总开关：`fusion/3.0/common_switch` 里
+`content.switchs.app_ad.app_ad_enable` 等 5 个开关 → 0（cnftp.js 原脚本不处理这几项）。
+
+排查经验：**配置类接口一律改写成"无广告"，不要 REJECT**；REJECT 只用于素材/统计/上报域名。
+
 ## 六、版本历史
 
 | commit | 内容 |
@@ -107,6 +127,7 @@ DOMAIN-SUFFIX, atanx2.alicdn.com, REJECT
 | `8505496` | 启用 TanX 三条拦截规则（tanx.com / atanx.alicdn.com / atanx2.alicdn.com），修复酷安热启动开屏 |
 | `aee24f8` | 广告联盟配置/素材域加 QUIC 拦截 v2（穿山甲/优量汇/快手/百青藤/TanX/爱奇艺广告子域），强制回退 HTTPS 让 MITM+改写生效，针对热启动插屏与隔天复发 |
 | 本次 | QUIC 拦截 v3：补全未进 MITM 列表的广告联盟域（穿山甲其余子域、优量汇 gdt.qq.com 全后缀+sdk.e.qq+tmead、快手 gdfp、AnyThink、admobile、天幕/杯子及第三方广告平台）的 QUIC 拦截，堵上「QUIC 回退保护只对 MITM 列表生效」的覆盖漏洞 |
+| （本轮） | 修复爱奇艺热启动插屏：`cupid.iqiyi.com` 整后缀 REJECT 导致 mixer 改写死代码、App 回退本地缓存广告。改为 kjp/t7z.cupid DIRECT 放行 MITM 改写，并补 App 级广告总开关 app_ad_enable→0 |
 
 ## 七、用户环境备注
 

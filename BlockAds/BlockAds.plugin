@@ -360,7 +360,10 @@ DOMAIN, f74f7f7765f8a2f6.ngaa.net.cn, REJECT
 DOMAIN, ef-dongfeng.tanx.com, REJECT
 DOMAIN, iqiyim.adtrack.enlightent.cn, REJECT
 DOMAIN, dig.bdurl.net, REJECT
-DOMAIN, t7z.cupid.iqiyi.com, REJECT
+# 开屏/插屏广告配置接口(mixer)：必须放行走 MITM，由 cnftp.js 改写删除 adSlots/splashUiConfig。
+# 绝不能 REJECT —— 拒了 App 会回退本地缓存广告 → 黑屏+读秒（README 第一条大忌）。
+DOMAIN, kjp.cupid.iqiyi.com, DIRECT
+DOMAIN, t7z.cupid.iqiyi.com, DIRECT
 DOMAIN, t7z.cupid.ptqy.gitv.tv, REJECT
 DOMAIN-SUFFIX,cupid.iqiyi.com, REJECT
 DOMAIN-SUFFIX,t7z.cupid.iqiyi.com, REJECT
@@ -8152,6 +8155,8 @@ response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/aggregate\/3\.0\/getMyMen
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺首页左上角天气", timeout=60, requires_body=true
 # 通用控制,各tab页二楼
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺通用控制", timeout=60, requires_body=true
+# 通用控制：关闭 App 级广告总开关（防插屏/贴片，合并自可莉）
+response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then response.json.replace(["content.switchs.app_ad.app_ad_enable", "content.switchs.app_ad.app_ad_duration", "content.switchs.ios_tech.kPreadAdHintSwitch", "content.switchs.ios_tech.ad_download", "content.switchs.m_qiyi_ios_tech.KFocusAdVideoPlayTimesIn4G"], [0, 0, 0, 0, 0])
 # 底部tab、顶部tab
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/views\/3\.0\/(bottom_theme|home_top_menu)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺底部tab、顶部tab", timeout=60, requires_body=true
 # 搜索框填充词
