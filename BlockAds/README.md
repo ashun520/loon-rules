@@ -54,7 +54,7 @@ git 历史里每一版都在，用户说"回退到上一版"就 `git revert` / `
 
 1. **开屏配置接口绝不能 REJECT**：拒了 App 回退本地缓存广告照播。只能 jq 改写（`mode/mode_v2/tag/tag_v2 = 0`）。百度 `buy/ad/conf`、飞猪 pcraft 同理。
 2. **Rewrite jq 表达式里的空格**：旧语法必须写 `\x20`，否则静默截断失效。
-3. **URL-REGEX 不匹配 QUIC**：QUIC 要用 `AND,((DOMAIN-SUFFIX,x),(PROTOCOL,QUIC)),REJECT`（Loon 3.1.7+）。
+3. **URL-REGEX 不匹配 QUIC，且 Rewrite/脚本只匹配 HTTP/HTTPS**：广告 SDK 切 QUIC 拉配置时，MITM 与所有 response 改写/脚本全部失效 → 后台静默预加载 → 缓存本地 → **热启动插屏（黑屏+读秒）/ 隔天复发**。修复 = 对广告联盟配置域/素材域加 `AND,((DOMAIN-SUFFIX,x),(PROTOCOL,QUIC)),REJECT`，强制回退 HTTPS 让已有改写重新生效。已覆盖：afdconf.baidu.com、穿山甲(is.snssdk/pangolin-sdk-toutiao/pangle.io)、优量汇(mi.gdt.qq/gdtimg/ugdtimg)、快手(open.e.kuaishou)、百青藤(mobads/afd)、TanX、爱奇艺广告子域(cupid/afp/ad.m/static-s)。只拦广告专用子域，不碰视频/内容主域。
 4. **hostname 粘连**：上游奶思的 MITM hostname 三段挤在一行（`comhostname` 粘连），合并后必须拆开成单行逗号分隔。
 5. **插件冲突 > 规则缺失**：用户 Loon 里同时挂多个单 App 去广告插件会互相打架，比漏规则更糟。最终配置：HTTPDNS 拦截器（顶）+ 本综合插件 + DNS防泄露，其余单 App 插件全关。
 6. **jq 兜底范式**：`. as $o | try (if ... then ... else . end) catch $o`。
@@ -104,7 +104,8 @@ DOMAIN-SUFFIX, atanx2.alicdn.com, REJECT
 | `4cd76e2` | 审计修复 6 项：补 buy/ad/conf jq、afdconf 改 jq、hostname 粘连修复、iqiyi 笔误、去重 158 行、删死规则 |
 | `1cefda0` | 首次合并三插件生成 BlockAds.plugin |
 | `aaeef38` | 修复热启动插屏：广告联盟(穿山甲/优量汇/快手)改走 adsense.js 返回无广告错误码防兜底；补 is.snssdk.com |
-| 本次 | 启用 TanX 三条拦截规则（tanx.com / atanx.alicdn.com / atanx2.alicdn.com），修复酷安热启动开屏 |
+| `8505496` | 启用 TanX 三条拦截规则（tanx.com / atanx.alicdn.com / atanx2.alicdn.com），修复酷安热启动开屏 |
+| 本次 | 广告联盟配置/素材域加 QUIC 拦截（穿山甲/优量汇/快手/百青藤/TanX/爱奇艺广告子域），强制回退 HTTPS 让 MITM+改写生效，针对热启动插屏与隔天复发 |
 
 ## 七、用户环境备注
 

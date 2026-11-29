@@ -4354,6 +4354,38 @@ DOMAIN, open-pixon.ads-pixiv.net, REJECT
 
 # ===== 合并补充：afdconf 走 jq 改写，禁用 QUIC 防止绕过 MITM =====
 AND,((DOMAIN-SUFFIX,afdconf.baidu.com),(PROTOCOL,QUIC)),REJECT
+
+# ===== 合并补充 v2：广告联盟配置/素材域禁用 QUIC，强制回退 HTTPS 让 MITM+改写生效 =====
+# 背景：Rewrite / response 脚本只匹配 HTTP/HTTPS，不匹配 QUIC。
+# 广告 SDK（穿山甲/优量汇/快手/TanX/百青藤）若切 QUIC 拉配置，MITM 与改写全部失效，
+# 导致后台静默预加载 → 缓存本地 → 热启动插屏（黑屏+读秒）/ 隔天复发。
+# 禁用这些广告域的 QUIC，强制走 HTTPS，使已有的 adsense.js / jq / cnftp.js 改写重新生效。
+# 注意：只拦截广告专用子域，不碰视频/内容主域，避免影响正常播放。
+# --- 穿山甲 Pangle（get_ads 配置 → adsense.js 返回无广告）---
+AND,((DOMAIN,is.snssdk.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,pangolin-sdk-toutiao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,pangle.io),(PROTOCOL,QUIC)),REJECT
+# --- 优量汇 GDT（gdt_mview 配置 → adsense.js）+ 素材 CDN ---
+AND,((DOMAIN,mi.gdt.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,v2mi.gdt.qq.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,gdtimg.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,ugdtimg.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,pgdt.gtimg.com),(PROTOCOL,QUIC)),REJECT
+# --- 快手联盟（univ 配置 → adsense.js）---
+AND,((DOMAIN,open.e.kuaishou.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,open.e.kuaishou.cn),(PROTOCOL,QUIC)),REJECT
+# --- 百青藤（百度广告）---
+AND,((DOMAIN,mobads.baidu.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,afd.baidu.com),(PROTOCOL,QUIC)),REJECT
+# --- 阿里 TanX（酷安热启动实证 culprit）---
+AND,((DOMAIN-SUFFIX,tanx.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,atanx.alicdn.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,atanx2.alicdn.com),(PROTOCOL,QUIC)),REJECT
+# --- 爱奇艺广告专用子域（开屏 mixer → cnftp.js；素材 REJECT）---
+AND,((DOMAIN-SUFFIX,cupid.iqiyi.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,afp.iqiyi.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,ad.m.iqiyi.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,static-s.iqiyi.com),(PROTOCOL,QUIC)),REJECT
 [Rewrite]
 # >>>>>>>>>>>>>>> ✅ 0 ✅ <<<<<<<<<<<<<<
 
