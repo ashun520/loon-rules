@@ -145,6 +145,8 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | 本次 | QUIC 拦截 v3：补全未进 MITM 列表的广告联盟域（穿山甲其余子域、优量汇 gdt.qq.com 全后缀+sdk.e.qq+tmead、快手 gdfp、AnyThink、admobile、天幕/杯子及第三方广告平台）的 QUIC 拦截，堵上「QUIC 回退保护只对 MITM 列表生效」的覆盖漏洞 |
 | （本轮） | 修复爱奇艺热启动插屏：`cupid.iqiyi.com` 整后缀 REJECT 导致 mixer 改写死代码、App 回退本地缓存广告。改为 kjp/t7z.cupid DIRECT 放行 MITM 改写，并补 App 级广告总开关 app_ad_enable→0 |
 | （本轮） | 合并飞猪/懂车帝/百度网盘三个抓包验证版单 App 插件（去重 83 Rule / 25 Rewrite / 4 Script / 8 host）；旧语法统一为新语法；百度 `buy/ad/conf` 匹配放宽并兼容 `.data`/`.result` |
+| `6953639` | 移除 `DOMAIN-KEYWORD,volc` 全拦，修复豆包语音通话卡「连接中」（误杀火山 RTC） |
+| 本次 | MITM 瘦身：删除 17 个无任何 rewrite/script 引用的死 host（36kr/广汽本田/PushPlus×2/上汽大众/四川航空/安徽移动/拼多多 + 9 个广告服务器 IP）。删 MITM **不影响拦截**：REJECT 按域名匹配不需要 MITM；这些域在全部功能行中零引用 |
 
 ## 七、用户环境备注
 
