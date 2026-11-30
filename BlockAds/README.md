@@ -132,37 +132,6 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 **重要**：飞猪/懂车帝/百度网盘 启用规则后必须**卸载重装**（或彻底清缓存）一次，
 把之前已经预下载到本地缓存的广告清掉；否则旧缓存广告仍会播一次。
 
-## 五之五、飞猪开屏链路重构（HAR 实证 2026-11-30）
-
-### 现象
-重装飞猪 → 冷启动立即弹开屏广告 → 抓包抓不到开屏配置/素材下载请求 → 
-播放时刻完全无网络。
-
-### HAR 实证（264 条请求）
-| 旧假设链路 | HAR 实际情况 |
-|---|---|
-| `acs.m.taobao.com/gw/mtop.fliggy.splash/screen/ad/brand/allresource` | **零命中**。除 `mtop.common.getTimestamp`（时间戳），一个 `mtop.fliggy.*` 都没有 |
-| mtop 响应里删 `SplashAd.*` | 无此接口，脚本 `feizhu_splash_cleaner.js` / `fliggy_splash_clean.js` 现在是**死代码** |
-| `acs.m.fliggy.com` | 整包未出现 |
-
-### 新链路（HAR 里已确认）
-1. **阿里机房直连 IP + HTTP 明文**：`http://47.246.103.9/amdc/mobileDispatch`、`59.82.34.147`、`59.82.113.219`、`59.82.113.10`、`59.82.114.1` —— 不走域名、明文 HTTP，完全绕过 MITM（MITM 只对 HTTPS 域名生效）
-2. **pigeon.alicdn.com 热更新配置中心**：启动时拉 5 个 JSON（modules / domain / packages / prefixes / common）。modules 里含 `pmod/zebra-pcraft-banner/` 广告模块；domain 里白名单含 `adkwai.com` / `1rtb.com` 等广告域名（302 跳转链）
-3. **H5 WebView 内嵌 ad-sdk v2.0.9**：`g.alicdn.com/trip/rx-journey-ssr/pages/home/index.web.js`、`rx-member2024`、`rx-hotel-package` 等大 JS（几十 KB）里完整内嵌阿里广告 SDK，有 `ad_url`、`actionAd`、`closeAd`、`showAd` 方法。但 `mtop.fliggy.ad.track` 这个行为跟踪接口**没有出现在 HAR**——可能走 JS bridge → 原生 App → 走直连 IP
-4. **ifs-tripmarvel.fliggy.com**：心跳接口，HAR 里返回字符串 `"0"`，可能是开屏预加载触发开关
-
-### 加固策略
-| 目标 | 规则 | 原理 |
-|---|---|---|
-| 阿里机房直连 IP | `IP-CIDR,47.246.103.0/24,REJECT` 等 4 段 | 直连 IP 不走域名，HTTPS/QUIC 规则碰不到；IP-CIDR 在连接层直接 REJECT |
-| HTTP 明文 admdc 接口 | `DOMAIN-KEYWORD,amdc/mobileDispatch,REJECT` + `URL-REGEX` 兜底 | 明文 HTTP，MITM 也碰不到，REJECT 就够 |
-| HTTP 明文跳转入口 | `DOMAIN,a.feizhu.com,REJECT` | pigeon domain 黑名单里标注的 HTTP 302 跳转域名 |
-| pigeon 热更新配置中心 | `DOMAIN-SUFFIX,pigeon.alicdn.com,REJECT` + QUIC REJECT | App 拿不到 modules/domain/packages，fallback 到本地内置默认值（广告模块应该在 fallback 里不存在） |
-| 心跳触发开关 | `DOMAIN,ifs-tripmarvel.fliggy.com,REJECT` | 可能抑制预加载触发 |
-
-**边界**：飞猪 App 内置开屏（ipa 里打包好的）完全无解；能拦的是"联网下载那一瞬间"。
-如果 pigeon 全 REJECT 误伤正常业务（酒店/机票模块加载异常），改成 REJECT 回放行 + MITM hostname + jq 清洗 modules JSON 删除 key 含 `ad`/`banner`/`splash` 的模块即可。
-
 ## 六、版本历史
 
 | commit | 内容 |
@@ -175,7 +144,6 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | 本次 | QUIC 拦截 v3：补全未进 MITM 列表的广告联盟域（穿山甲其余子域、优量汇 gdt.qq.com 全后缀+sdk.e.qq+tmead、快手 gdfp、AnyThink、admobile、天幕/杯子及第三方广告平台）的 QUIC 拦截，堵上「QUIC 回退保护只对 MITM 列表生效」的覆盖漏洞 |
 | （本轮） | 修复爱奇艺热启动插屏：`cupid.iqiyi.com` 整后缀 REJECT 导致 mixer 改写死代码、App 回退本地缓存广告。改为 kjp/t7z.cupid DIRECT 放行 MITM 改写，并补 App 级广告总开关 app_ad_enable→0 |
 | （本轮） | 合并飞猪/懂车帝/百度网盘三个抓包验证版单 App 插件（去重 83 Rule / 25 Rewrite / 4 Script / 8 host）；旧语法统一为新语法；百度 `buy/ad/conf` 匹配放宽并兼容 `.data`/`.result` |
-| （本轮） | 飞猪开屏加固：HAR 实证 264 条请求里零 `mtop.fliggy.splash/screen/ad/brand`（旧链路已废弃）；新增 IP-CIDR 拦截阿里机房直连段（47.246.103/59.82.34/59.82.113/59.82.114）、HTTP 明文域名拦截（a.feizhu.com / amdc/mobileDispatch）、pigeon.alicdn.com 热更新配置中心全 REJECT（模块里含 zebra-pcraft-banner 广告模块）、ifs-tripmarvel.fliggy.com 心跳接口 REJECT |
 
 ## 七、用户环境备注
 
