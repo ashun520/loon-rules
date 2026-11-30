@@ -58,6 +58,7 @@ git 历史里每一版都在，用户说"回退到上一版"就 `git revert` / `
 4. **hostname 粘连**：上游奶思的 MITM hostname 三段挤在一行（`comhostname` 粘连），合并后必须拆开成单行逗号分隔。
 5. **插件冲突 > 规则缺失**：用户 Loon 里同时挂多个单 App 去广告插件会互相打架，比漏规则更糟。最终配置：HTTPDNS 拦截器（顶）+ 本综合插件 + DNS防泄露，其余单 App 插件全关。
 6. **jq 兜底范式**：`. as $o | try (if ... then ... else . end) catch $o`。
+7. **严禁 `DOMAIN-KEYWORD,volc` / 任何三字母级关键字全拦**：会误杀火山引擎 RTC。豆包语音通话走 `rtc.volcengine.com` / `*.volccdn.com`，被拦后症状是"文字正常、语音一直连接中"。上游原本已注释掉该规则，仅豁免 wps/vod 后重启就是事故。**关键字规则必须用完整域名或后缀，禁止用 volc/byte/sdk 这类词根。**
 
 ## 五、百度网盘开屏链路（HAR 实证，2026-11 版）
 

@@ -3513,7 +3513,9 @@ DOMAIN-SUFFIX, log.aliyuncs.com, REJECT
 DOMAIN-SUFFIX, cdntips.net, REJECT
 DOMAIN-SUFFIX, tfogc.com, REJECT
 #DOMAIN-KEYWORD, volc, REJECT
-AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))), (NOT,((DOMAIN,vod-settings.volcvod.com))), (NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))), (OR,((DOMAIN-KEYWORD,volc)))), REJECT
+# 严禁使用 DOMAIN-KEYWORD,volc 全拦：会误杀火山引擎 RTC / 豆包语音通话（rtc.volcengine.com、*.volccdn.com）
+# 上游原作者本已注释，仅豁免 wps/vod 后重启仍会打死豆包语音。如需拦 volc 广告，请写具体域名。
+#AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))), (NOT,((DOMAIN,vod-settings.volcvod.com))), (NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))), (OR,((DOMAIN-KEYWORD,volc)))), REJECT
 DOMAIN-KEYWORD, umeng, REJECT
 DOMAIN-SUFFIX, 1a-1791.com, REJECT
 DOMAIN-SUFFIX, rumble.com, REJECT
