@@ -117,6 +117,21 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 
 排查经验：**配置类接口一律改写成"无广告"，不要 REJECT**；REJECT 只用于素材/统计/上报域名。
 
+## 五之四、飞猪 / 懂车帝 / 百度网盘（2026-11-30 合并单 App 插件）
+
+之前把这三个单 App 插件（`Feizhu/`、`Dongchedi/`、`BaiduNetdisk/`，均为抓包验证版）停用了，
+但它们**从未合并进综合插件** —— 所以飞猪/懂车帝在综合插件下等于裸奔。本轮已去重合并：
++83 Rule、+25 Rewrite、+4 Script、+8 MITM hostname。旧版 Rewrite/Script 语法已统一改写为新语法。
+
+| App | 广告机制 | 关键处理 |
+|---|---|---|
+| 飞猪 | 开屏素材**预下载到本地缓存**再离线播放，清缓存后会重新下载；抓包抓不到播放时刻 | mtop 配置层清洗（`acs.m.taobao.com/gw/mtop.fliggy.*` 走 `feizhu_splash_cleaner.js` / `fliggy_splash_clean.js` / `fliggy_strip_zstd.js`）；`dorangesource.alicdn.com` 删 `SplashAd.*`；原生素材域 `ynuf.aliapp.org` REJECT；H5 poplayer 页 reject(200) |
+| 懂车帝 | 每天首次开屏有广告，之后全天没有（配置按天缓存） | 开屏/广告配置走 `dcarapi.com/motor/*` 清洗（`dongchedi_cleaner.js`）；`v26-dcar-ad.dcarvod.com`、`-ad.dcarvod.com`、`miaozhen/ctrmi/gridsumdissector` REJECT |
+| 百度网盘 | 开屏有读秒但黑屏（配置说"有广告"、素材被拦） | 见第五节；本轮把 `buy/ad/conf` 的匹配放宽到不带 `?`、并兼容 `.data`/`.result` 两种结构、补 `duration=0` |
+
+**重要**：飞猪/懂车帝/百度网盘 启用规则后必须**卸载重装**（或彻底清缓存）一次，
+把之前已经预下载到本地缓存的广告清掉；否则旧缓存广告仍会播一次。
+
 ## 六、版本历史
 
 | commit | 内容 |
@@ -128,6 +143,7 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | `aee24f8` | 广告联盟配置/素材域加 QUIC 拦截 v2（穿山甲/优量汇/快手/百青藤/TanX/爱奇艺广告子域），强制回退 HTTPS 让 MITM+改写生效，针对热启动插屏与隔天复发 |
 | 本次 | QUIC 拦截 v3：补全未进 MITM 列表的广告联盟域（穿山甲其余子域、优量汇 gdt.qq.com 全后缀+sdk.e.qq+tmead、快手 gdfp、AnyThink、admobile、天幕/杯子及第三方广告平台）的 QUIC 拦截，堵上「QUIC 回退保护只对 MITM 列表生效」的覆盖漏洞 |
 | （本轮） | 修复爱奇艺热启动插屏：`cupid.iqiyi.com` 整后缀 REJECT 导致 mixer 改写死代码、App 回退本地缓存广告。改为 kjp/t7z.cupid DIRECT 放行 MITM 改写，并补 App 级广告总开关 app_ad_enable→0 |
+| （本轮） | 合并飞猪/懂车帝/百度网盘三个抓包验证版单 App 插件（去重 83 Rule / 25 Rewrite / 4 Script / 8 host）；旧语法统一为新语法；百度 `buy/ad/conf` 匹配放宽并兼容 `.data`/`.result` |
 
 ## 七、用户环境备注
 
