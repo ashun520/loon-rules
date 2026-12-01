@@ -4352,6 +4352,10 @@ URL-REGEX,^https?://staticsns\.cdn\.bcebos\.com/amis/[^\s]*%E5%80%92%E8%AE%A1%E6
 AND,((URL-REGEX,^https?://staticsns\.cdn\.bcebos\.com/amis/[^\s]*%E5%80%92%E8%AE%A1%E6%97%B6),(PROTOCOL,QUIC)),REJECT
 URL-REGEX,^https?://staticsns\.cdn\.bcebos\.com/amis/[^\s]*%E5%BC%80%E5%B1%8F,REJECT
 AND,((URL-REGEX,^https?://staticsns\.cdn\.bcebos\.com/amis/[^\s]*%E5%BC%80%E5%B1%8F),(PROTOCOL,QUIC)),REJECT
+
+# > NB助手（api-dsp.8ziben.com 开屏广告，用户实测拦截后开屏消失）
+DOMAIN-SUFFIX,api-dsp.8ziben.com,REJECT
+AND,((DOMAIN-SUFFIX,api-dsp.8ziben.com),(PROTOCOL,QUIC)),REJECT
 [Rewrite]
 # >>>>>>>>>>>>>>> ✅ 0 ✅ <<<<<<<<<<<<<<
 
