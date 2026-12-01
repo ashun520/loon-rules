@@ -147,6 +147,7 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | （本轮） | 合并飞猪/懂车帝/百度网盘三个抓包验证版单 App 插件（去重 83 Rule / 25 Rewrite / 4 Script / 8 host）；旧语法统一为新语法；百度 `buy/ad/conf` 匹配放宽并兼容 `.data`/`.result` |
 | `6953639` | 移除 `DOMAIN-KEYWORD,volc` 全拦，修复豆包语音通话卡「连接中」（误杀火山 RTC） |
 | 本次 | MITM 瘦身：删除 17 个无任何 rewrite/script 引用的死 host（36kr/广汽本田/PushPlus×2/上汽大众/四川航空/安徽移动/拼多多 + 9 个广告服务器 IP）。删 MITM **不影响拦截**：REJECT 按域名匹配不需要 MITM；这些域在全部功能行中零引用 |
+| 本次 | 合并 zirawell `fliggy.lpx`（用户实测能挡飞猪开屏）：新增 `o.alicdn.com`、`pigeon.alicdn.com` REJECT + `59.82.113.8`、`203.119.238.25` IP REJECT；新增 `mtop.fliggy.crm.popresource\|screen`、`trip.guide.guess.what.you.like`、`tripbaymax.busi.buyer.promote.track` 三条 reject(200)。未合并其首页/详情页清洗脚本（非开屏，且依赖第三方 GitHub 脚本） |
 
 ## 七、用户环境备注
 
