@@ -151,6 +151,7 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | 本次 | 启用 `DOMAIN-SUFFIX,is.snssdk.com,REJECT`（原为注释）。用户实测：拦截后飞猪开屏「预下载广告」10 次约 2 次仍有（未拦时更多），豆包语音通话正常。`is.snssdk.com` 是字节配置/AB 网关，穿山甲 SDK 靠它拉投放配置；若后续发现抖音/头条个别功能异常，可缩为仅拦特定路径 |
 | 本次 | 补两个「预缓存/调度」域：`gromore.com`（穿山甲系聚合 SDK，官方文档明确 init/show/close 后 preload 预缓存）、`mintegral.com`（汇量广告请求/配置；素材 CDN 走 `rayjump.com` 已单独拦）。均配 QUIC 规则。**故意不加**：`*.snssdk.com`（会连带抖音/头条内容 API）、`pglstatp-toutiao.com` 全后缀（只拦素材会导致“无画面+读秒”，应拦配置而非素材） |
 | 本次 | DOMAIN/SUFFIX 审计：清理 184 条「已被同动作 DOMAIN-SUFFIX 完全覆盖」的冗余 DOMAIN 规则（行为不变），并修复 2 条上游笔误 `DOMAIN, tmead.y.qq.com-NO-DROP, REJECT`（主机名不存在，真规则 L1522/1523 已在）。MITM 名单复核：无任何 DOMAIN 规则的子域出现（0 例），故不需要批量改 SUFFIX；`sdk.verification.jiguang.cn`、`smartop-sdkapi.jiguang.cn` 因后置 DIRECT 例外冲突而保留 |
+| 本次 | 全量审计修复：① KFC 正则笔误 `res\.kfc\.com.\cn` → `res\.kfc\.com\.cn`（`\c` 是非法转义，规则一直失效）；② 修复遮蔽冲突——`mob.com`、`jiguang.cn` 的 DIRECT 豁免写在文件末尾，被前面的 REJECT 遮蔽永不生效，已前置（短信验证 `init/sdkapi/code.sms.mob.com`、极光认证 `sdk.verification/smartop-sdkapi.jiguang.cn`）；③ 复核 186 条冗余删除：真实域名拦截 0 丢失（仅 2 条不存在的 `-NO-DROP` 伪主机移除）。保留未改：约 20 条带引号的 URL-REGEX（疑似失效，但激活可能误杀业务，如快递100 核心接口）；69 处改写被 REJECT 遮蔽（REJECT 策略更强，无害）；`t7z.cupid.iqiyi.com` 的 SUFFIX 被前置 DIRECT 遮蔽（设计如此，开屏配置必须走 MITM） |
 
 ## 七、用户环境备注
 

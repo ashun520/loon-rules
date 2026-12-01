@@ -1197,6 +1197,10 @@ DOMAIN-SUFFIX, ipengtai.huanqiu.com, REJECT
 # 开屏广告 感谢#Dragon分享, REJECT
 DOMAIN-SUFFIX,anythinktech.com, REJECT
 DOMAIN-SUFFIX,adkwai.com, REJECT
+# 短信验证/一键登录豁免：必须放在 mob.com 全域 REJECT 之前，否则被遮蔽永不生效
+DOMAIN, init.sms.mob.com, DIRECT
+DOMAIN, sdkapi.sms.mob.com, DIRECT
+DOMAIN, code.sms.mob.com, DIRECT
 DOMAIN-SUFFIX,mob.com, REJECT
 
 # > 会声会影
@@ -1478,8 +1482,9 @@ DOMAIN-SUFFIX,gdt.qq.com,REJECT
 DOMAIN-SUFFIX,l.qq.com,REJECT
 DOMAIN-SUFFIX,ugdtimg.com,REJECT
 IP-CIDR,47.110.187.87/32,REJECT,no-resolve
-DOMAIN,sdk.verification.jiguang.cn,REJECT
-DOMAIN,smartop-sdkapi.jiguang.cn,REJECT
+# 极光一键登录/号码认证豁免（原 DIRECT 写在文件末尾被前面 REJECT 遮蔽，故前置）
+DOMAIN,sdk.verification.jiguang.cn,DIRECT
+DOMAIN,smartop-sdkapi.jiguang.cn,DIRECT
 DOMAIN-SUFFIX,jiguang.cn,REJECT
 DOMAIN-SUFFIX,jpush.cn,REJECT
 DOMAIN-SUFFIX,jpush.io,REJECT
@@ -3992,11 +3997,6 @@ DOMAIN-SUFFIX, popadshop.com, REJECT
 DOMAIN-SUFFIX, admobile.vip, REJECT
 DOMAIN-SUFFIX, yksdks.com, REJECT
 DOMAIN-SUFFIX, dutils.com, REJECT
-DOMAIN, init.sms.mob.com, DIRECT
-DOMAIN, sdkapi.sms.mob.com, DIRECT
-DOMAIN, code.sms.mob.com, DIRECT
-DOMAIN, smartop-sdkapi.jiguang.cn, DIRECT
-DOMAIN, sdk.verification.jiguang.cn, DIRECT
 DOMAIN, feed-image.baidu.com, REJECT
 DOMAIN, click-bes.baidu.com, REJECT
 DOMAIN, miniapp-ad.cdn.bcebos.com, REJECT
@@ -5623,7 +5623,7 @@ request if ${url} ~= /^https?:\/\/open3\.vistastory\.com\/v\d\/api.*get_popup/i 
 # hostname = res.kfc.com.cn
 request if ${url} ~= /^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome5\/apphome/i then reject(200)
 request if ${url} ~= /^https?:\/\/res\.kfc\.com\.cn\/CRM\/kfcad\/apphome6\/\w+\.json\?/i then reject_dict(200)
-request if ${url} ~= /^https?:\/\/res\.kfc\.com.\cn\/advertisement\//i then reject(404)
+request if ${url} ~= /^https?:\/\/res\.kfc\.com\.cn\/advertisement\//i then reject(404)
 
 # > 口袋校园
 # hostname = pocketuni.net
