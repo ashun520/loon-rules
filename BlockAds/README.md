@@ -148,7 +148,8 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | `6953639` | 移除 `DOMAIN-KEYWORD,volc` 全拦，修复豆包语音通话卡「连接中」（误杀火山 RTC） |
 | 本次 | MITM 瘦身：删除 17 个无任何 rewrite/script 引用的死 host（36kr/广汽本田/PushPlus×2/上汽大众/四川航空/安徽移动/拼多多 + 9 个广告服务器 IP）。删 MITM **不影响拦截**：REJECT 按域名匹配不需要 MITM；这些域在全部功能行中零引用 |
 | 本次 | 合并 zirawell `fliggy.lpx`（用户实测能挡飞猪开屏）：新增 `o.alicdn.com`、`pigeon.alicdn.com` REJECT + `59.82.113.8`、`203.119.238.25` IP REJECT；新增 `mtop.fliggy.crm.popresource\|screen`、`trip.guide.guess.what.you.like`、`tripbaymax.busi.buyer.promote.track` 三条 reject(200)。未合并其首页/详情页清洗脚本（非开屏，且依赖第三方 GitHub 脚本） |
-| 本次 | 启用 `DOMAIN,is.snssdk.com,REJECT`（原为注释）。用户实测：拦截后飞猪开屏「预下载广告」10 次约 2 次仍有（未拦时更多），豆包语音通话正常。`is.snssdk.com` 是字节配置/AB 网关，穿山甲 SDK 靠它拉投放配置；若后续发现抖音/头条个别功能异常，可缩为仅拦特定路径 |
+| 本次 | 启用 `DOMAIN-SUFFIX,is.snssdk.com,REJECT`（原为注释）。用户实测：拦截后飞猪开屏「预下载广告」10 次约 2 次仍有（未拦时更多），豆包语音通话正常。`is.snssdk.com` 是字节配置/AB 网关，穿山甲 SDK 靠它拉投放配置；若后续发现抖音/头条个别功能异常，可缩为仅拦特定路径 |
+| 本次 | 补两个「预缓存/调度」域：`gromore.com`（穿山甲系聚合 SDK，官方文档明确 init/show/close 后 preload 预缓存）、`mintegral.com`（汇量广告请求/配置；素材 CDN 走 `rayjump.com` 已单独拦）。均配 QUIC 规则。**故意不加**：`*.snssdk.com`（会连带抖音/头条内容 API）、`pglstatp-toutiao.com` 全后缀（只拦素材会导致“无画面+读秒”，应拦配置而非素材） |
 
 ## 七、用户环境备注
 
