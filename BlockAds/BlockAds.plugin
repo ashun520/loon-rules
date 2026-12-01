@@ -4367,6 +4367,9 @@ AND,((DOMAIN-SUFFIX,afdconf.baidu.com),(PROTOCOL,QUIC)),REJECT
 # 禁用这些广告域的 QUIC，强制走 HTTPS，使已有的 adsense.js / jq / cnftp.js 改写重新生效。
 # 注意：只拦截广告专用子域，不碰视频/内容主域，避免影响正常播放。
 # --- 穿山甲 Pangle（get_ads 配置 → adsense.js 返回无广告）---
+# 2026-12-01 用户实测：整域 REJECT 能显著减少飞猪开屏「预下载广告」（10 次约 2 次仍有），
+# 且豆包语音通话正常。保留下面 QUIC 规则（DOMAIN 规则不覆盖 UDP/QUIC）。
+DOMAIN,is.snssdk.com,REJECT
 AND,((DOMAIN,is.snssdk.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,pangolin-sdk-toutiao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,pangle.io),(PROTOCOL,QUIC)),REJECT
