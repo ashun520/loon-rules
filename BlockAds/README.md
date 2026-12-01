@@ -150,6 +150,7 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | 本次 | 合并 zirawell `fliggy.lpx`（用户实测能挡飞猪开屏）：新增 `o.alicdn.com`、`pigeon.alicdn.com` REJECT + `59.82.113.8`、`203.119.238.25` IP REJECT；新增 `mtop.fliggy.crm.popresource\|screen`、`trip.guide.guess.what.you.like`、`tripbaymax.busi.buyer.promote.track` 三条 reject(200)。未合并其首页/详情页清洗脚本（非开屏，且依赖第三方 GitHub 脚本） |
 | 本次 | 启用 `DOMAIN-SUFFIX,is.snssdk.com,REJECT`（原为注释）。用户实测：拦截后飞猪开屏「预下载广告」10 次约 2 次仍有（未拦时更多），豆包语音通话正常。`is.snssdk.com` 是字节配置/AB 网关，穿山甲 SDK 靠它拉投放配置；若后续发现抖音/头条个别功能异常，可缩为仅拦特定路径 |
 | 本次 | 补两个「预缓存/调度」域：`gromore.com`（穿山甲系聚合 SDK，官方文档明确 init/show/close 后 preload 预缓存）、`mintegral.com`（汇量广告请求/配置；素材 CDN 走 `rayjump.com` 已单独拦）。均配 QUIC 规则。**故意不加**：`*.snssdk.com`（会连带抖音/头条内容 API）、`pglstatp-toutiao.com` 全后缀（只拦素材会导致“无画面+读秒”，应拦配置而非素材） |
+| 本次 | DOMAIN/SUFFIX 审计：清理 184 条「已被同动作 DOMAIN-SUFFIX 完全覆盖」的冗余 DOMAIN 规则（行为不变），并修复 2 条上游笔误 `DOMAIN, tmead.y.qq.com-NO-DROP, REJECT`（主机名不存在，真规则 L1522/1523 已在）。MITM 名单复核：无任何 DOMAIN 规则的子域出现（0 例），故不需要批量改 SUFFIX；`sdk.verification.jiguang.cn`、`smartop-sdkapi.jiguang.cn` 因后置 DIRECT 例外冲突而保留 |
 
 ## 七、用户环境备注
 
