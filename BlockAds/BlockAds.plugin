@@ -4308,6 +4308,9 @@ AND,((DOMAIN-SUFFIX,ctrmi.cn),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,gridsumdissector.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,dcarapi.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN-SUFFIX,datasail-cn-beijing.dcarapi.com,REJECT
+# 懂车帝开屏（用户实测拦截后开屏广告消失；qy-Ads-Rule 黑名单亦收录该主机）
+DOMAIN-SUFFIX,api5-normal-sinfonlineb.dcarapi.com,REJECT
+AND,((DOMAIN-SUFFIX,api5-normal-sinfonlineb.dcarapi.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN-SUFFIX,pangle.io,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 
