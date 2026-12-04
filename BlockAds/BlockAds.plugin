@@ -4258,6 +4258,33 @@ AND,((DOMAIN,sdk.ssp.admobile.top),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,ax.admobile.top),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,jump.admobile.top),(PROTOCOL,QUIC)),REJECT
 
+# ===== 合并补充 v4：补信息流广告平台遗漏的配置/统计域（REJECT + QUIC）=====
+# 来源：社区主流规则集（qy-Ads-Rule / FuLing / app2smile）对比现有覆盖。
+# 只加明确广告专用域（配置/请求/统计），不加业务/内容 CDN。
+# --- 腾讯优量汇补充：omgmta.qq.com 是腾讯广告曝光统计专用域 ---
+DOMAIN-SUFFIX,omgmta.qq.com,REJECT
+AND,((DOMAIN-SUFFIX,omgmta.qq.com),(PROTOCOL,QUIC)),REJECT
+# --- 百度百青藤补充 ---
+AND,((DOMAIN-SUFFIX,bes-mtj.baidu.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,dxp.baidu.com),(PROTOCOL,QUIC)),REJECT
+# --- 阿里 TanX / 阿里妈妈补充 ---
+AND,((DOMAIN,o.alicdn.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,pigeon.alicdn.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,afpapi.alimama.com),(PROTOCOL,QUIC)),REJECT
+# --- 快手联盟补充 ---
+AND,((DOMAIN-SUFFIX,adkwai.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,cm.kwad.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,partner.gifshow.com),(PROTOCOL,QUIC)),REJECT
+# --- 字节/穿山甲补充 ---
+AND,((DOMAIN,mercury-sdk.snssdk.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,dm.bytedance.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,dm.pstatp.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,tbm.snssdk.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,log.snssdk.com),(PROTOCOL,QUIC)),REJECT
+# --- 第三方广告平台补充 ---
+AND,((DOMAIN-SUFFIX,sigmob.cn),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN-SUFFIX,rayjump.com),(PROTOCOL,QUIC)),REJECT
+
 # ===== 合并：飞猪（Feizhu/Feizhu.plugin，2026-11 抓包验证版）=====
 DOMAIN-SUFFIX,ad.fliggy.com,REJECT
 DOMAIN-SUFFIX,amdc.m.taobao.com,REJECT

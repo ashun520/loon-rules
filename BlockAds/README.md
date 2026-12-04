@@ -156,6 +156,7 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | 本次 | 新增懂车帝开屏域 `DOMAIN-SUFFIX,api5-normal-sinfonlineb.dcarapi.com`（+QUIC）。用户实测拦截后开屏广告消失；qy-Ads-Rule 黑名单亦收录该主机。懂车帝其余 API 走 `api.dcarapi.com`（MITM 改写），故只拦该专用主机，不做 `dcarapi.com` 全域 REJECT |
 | 本次 | **修复豆包直播间打不开（一）**：删除 `DOMAIN, lf9-cdn-tos.bytegecko.com, REJECT`（原 L2303，混在天神广告章节）。`bytegecko.com` 是字节壁虎 CDN，`lf-` 前缀 = Live Feed 直播拉流，属业务 CDN 而非广告域。豆包官方白名单明确列出 `*.bytegecko.com` 为必需域；上游作者在同类域 `lf-cdn-tos.bytescm.com` 上已承认误杀并注释整条（L6178、L1977），仅保留 `/obj/static/ad` 路径级拦截，却遗漏 bytegecko 同类规则 |
 | 本次 | **修复豆包直播间打不开（二）**：删除 `webcast-open.douyin.com/webcast/openapi/feed/` 的 `reject_dict(200)`（原 L6223，汽水音乐章节）。这条规则是上游合并时从旧版 adultraplus.plugin 带回来的坏规则——之前已在 `5a778bc` 里修复过（同仓库）。`reject_dict(200)` 是返回空的 200 响应，豆包以为请求成功但 feed 永远是空数组 → 推荐直播间打不开。同步从 MITM hostname 列表移除 `webcast-open.douyin.com`（已无规则使用，留着是死 host） |
+| 本次 | **信息流广告优化（v4 QUIC 拦截补全）**：社区主流规则集（qy-Ads-Rule / FuLing）对比，补 1 个全新 REJECT + 16 条 QUIC。原则：只补明确广告专用域（配置/请求/统计），不加业务/内容 CDN。新增：① **腾讯** `omgmta.qq.com` REJECT+QUIC（优量汇曝光统计，社区都拦）；② **百度** QUIC 补 `bes-mtj.baidu.com`、`dxp.baidu.com`；③ **阿里** QUIC 补 `o.alicdn.com`、`pigeon.alicdn.com`、`afpapi.alimama.com`；④ **快手** QUIC 补 `adkwai.com`、`cm.kwad.com`、`partner.gifshow.com`；⑤ **字节/穿山甲** QUIC 补 `mercury-sdk.snssdk.com`、`dm.bytedance.com`、`dm.pstatp.com`、`tbm.snssdk.com`、`log.snssdk.com`；⑥ **第三方** QUIC 补 `sigmob.cn`、`rayjump.com`。QUIC 规则总数 98 → 114。各大平台核心配置域现已全覆盖（字节/穿山甲 96 条、优量汇 35 条、百青藤 8 条、TanX 54 条、快手 26 条） |
 
 ## 七、用户环境备注
 
