@@ -4258,47 +4258,6 @@ AND,((DOMAIN,sdk.ssp.admobile.top),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,ax.admobile.top),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN,jump.admobile.top),(PROTOCOL,QUIC)),REJECT
 
-# ===== 合并补充 v4：补信息流广告平台遗漏的配置/统计域（REJECT + QUIC）=====
-# 来源：社区主流规则集（qy-Ads-Rule / FuLing / app2smile）对比现有覆盖。
-# 只加明确广告专用域（配置/请求/统计），不加业务/内容 CDN。
-# --- 腾讯优量汇补充：omgmta.qq.com 是腾讯广告曝光统计专用域 ---
-DOMAIN-SUFFIX,omgmta.qq.com,REJECT
-AND,((DOMAIN-SUFFIX,omgmta.qq.com),(PROTOCOL,QUIC)),REJECT
-# --- 百度百青藤补充 ---
-AND,((DOMAIN-SUFFIX,bes-mtj.baidu.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,dxp.baidu.com),(PROTOCOL,QUIC)),REJECT
-# --- 阿里 TanX / 阿里妈妈补充 ---
-AND,((DOMAIN,o.alicdn.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,pigeon.alicdn.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,afpapi.alimama.com),(PROTOCOL,QUIC)),REJECT
-# --- 快手联盟补充 ---
-AND,((DOMAIN-SUFFIX,adkwai.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,cm.kwad.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,partner.gifshow.com),(PROTOCOL,QUIC)),REJECT
-# --- 字节/穿山甲补充 ---
-AND,((DOMAIN,mercury-sdk.snssdk.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,dm.bytedance.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,dm.pstatp.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,tbm.snssdk.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,log.snssdk.com),(PROTOCOL,QUIC)),REJECT
-# --- 第三方广告平台补充 ---
-AND,((DOMAIN-SUFFIX,sigmob.cn),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,rayjump.com),(PROTOCOL,QUIC)),REJECT
-
-# ===== 合并补充 v5：微信朋友圈 + 腾讯新闻信息流广告 =====
-# 来源：qy-Ads-Rule / FuLing 社区规则集。之前 QUIC 补全 v4 只补了已有的 REJECT，
-# 但这两个核心域**之前连 REJECT 都没有**——朋友圈和腾讯新闻广告主域直接裸奔。
-# 注意：只拦广告专用域（ad.* / ssp.*），不碰 weixin.qq.com / inews.qq.com 主域，
-# 避免误伤微信聊天、支付、公众号、视频号，以及腾讯新闻正文浏览。
-# --- 微信朋友圈广告主域（qy-Ads-Rule / FuLing 都拦）---
-DOMAIN-SUFFIX,ad.weixin.qq.com,REJECT
-AND,((DOMAIN-SUFFIX,ad.weixin.qq.com),(PROTOCOL,QUIC)),REJECT
-# --- 腾讯通用广告域（L2272 已有 REJECT，补 QUIC）---
-AND,((DOMAIN-SUFFIX,ad.qq.com),(PROTOCOL,QUIC)),REJECT
-# --- 腾讯新闻信息流（MITM 里有这两个 host 走 rewrite，但无 QUIC 保护）---
-AND,((DOMAIN-SUFFIX,news.ssp.qq.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,r.inews.qq.com),(PROTOCOL,QUIC)),REJECT
-
 # ===== 合并：飞猪（Feizhu/Feizhu.plugin，2026-11 抓包验证版）=====
 DOMAIN-SUFFIX,ad.fliggy.com,REJECT
 DOMAIN-SUFFIX,amdc.m.taobao.com,REJECT
