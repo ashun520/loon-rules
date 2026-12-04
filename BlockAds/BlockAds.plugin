@@ -2300,9 +2300,6 @@ DOMAIN-SUFFIX, p.tencentmind.com, REJECT
 # > 天神
 DOMAIN, track.tenjin.com, REJECT
 DOMAIN, track.tenjin.io, REJECT
-# 【2026-12-05】注销：lf9-cdn-tos.bytegecko.com 是字节壁虎 CDN 的直播拉流域（lf=Live Feed），
-# 豆包官方域名白名单明确列为必需域；放在天神广告章节属下上游误写
-# DOMAIN, lf9-cdn-tos.bytegecko.com, REJECT
 
 # > 天天看看
 DOMAIN-SUFFIX, biz5.kankan.com, REJECT
@@ -6223,8 +6220,7 @@ request if ${url} ~= /^https?:\/\/app2\.autoimg\.cn\/apppdfs\//i then reject_img
 # hostname = webcast-open.douyin.com, beta-luna.douyin.com, ether-pack.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao?.com, sf*-fe-tos.pglstatp-toutiao.com, lf-cdn-tos.bytescm.com
 # 感谢【可莉】分享
 # 发现页面 正在直播
-# 【2026-12-05】注销：该规则对 webcast-open.douyin.com 直接返回空 200，导致豆包对话里推荐的直播间打不开
-# request if ${url} ~= /^https:\/\/webcast-open\.douyin\.com\/webcast\/openapi\/feed\/\?/i then reject_dict(200)
+# （已删除 webcast-open.douyin.com/webcast/openapi/feed/ 的 reject_dict(200)，误杀豆包直播间推荐 feed）
 # 播放器界面 - 关联提示语及你关注的人喜欢了
 response if ${url} ~= /^https:\/\/beta-luna\.douyin\.com\/luna\/card\?/i then response.json.replace(["card_items[0].priority_display", "card_items[0].is_show", "preview_guide"], [false, false, null])
 # 歌曲详情 - 热门视频
@@ -8045,7 +8041,6 @@ response if ${url} ~= /^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/membership\/use
 response if ${url} ~= /^https:\/\/afdconf\.baidu\.com\/afd\/platform\?/i then response.json.jq(". as $o | try (if .data.global then (.data.global |= with_entries(if .key|test(\"^nad_\") then .value=\"0\" else . end)) else . end) catch $o")
 response if ${url} ~= /^https?:\/\/afd\.baidu\.com\/afd\/entry/i then response.json.jq(". as $o | try (if .data then (.data = {}) else . end) catch $o")
 response if ${url} ~= /^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/membership\/product\?/i then response.json.jq(". as $o | try (if .data then (.data |= with_entries(if .key|test(\"ad|scan_half|video_speedup|fe_volume|guide\") then .value=\"0\" else . end)) else . end) catch $o")
-response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then response.json.replace(["content.switchs.app_ad.app_ad_enable", "content.switchs.app_ad.app_ad_duration", "content.switchs.ios_tech.kPreadAdHintSwitch", "content.switchs.ios_tech.ad_download", "content.switchs.m_qiyi_ios_tech.KFocusAdVideoPlayTimesIn4G"], [0, 0, 0, 0, 0])
 [Script]
 # >>>>>>>>>>>>>>> ✅ 0 ✅ <<<<<<<<<<<<<<
 
@@ -8123,6 +8118,7 @@ response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy
 # 通用控制,各tab页二楼
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺通用控制", timeout=60, requires_body=true
 # 通用控制：关闭 App 级广告总开关（防插屏/贴片，合并自可莉）
+response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then response.json.replace(["content.switchs.app_ad.app_ad_enable", "content.switchs.app_ad.app_ad_duration", "content.switchs.ios_tech.kPreadAdHintSwitch", "content.switchs.ios_tech.ad_download", "content.switchs.m_qiyi_ios_tech.KFocusAdVideoPlayTimesIn4G"], [0, 0, 0, 0, 0])
 # 底部tab、顶部tab
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/views\/3\.0\/(bottom_theme|home_top_menu)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺底部tab、顶部tab", timeout=60, requires_body=true
 # 搜索框填充词
