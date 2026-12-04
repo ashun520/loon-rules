@@ -8045,6 +8045,7 @@ response if ${url} ~= /^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/membership\/use
 response if ${url} ~= /^https:\/\/afdconf\.baidu\.com\/afd\/platform\?/i then response.json.jq(". as $o | try (if .data.global then (.data.global |= with_entries(if .key|test(\"^nad_\") then .value=\"0\" else . end)) else . end) catch $o")
 response if ${url} ~= /^https?:\/\/afd\.baidu\.com\/afd\/entry/i then response.json.jq(". as $o | try (if .data then (.data = {}) else . end) catch $o")
 response if ${url} ~= /^https:\/\/pan\.baidu\.com\/rest\/\d\.\d\/membership\/product\?/i then response.json.jq(". as $o | try (if .data then (.data |= with_entries(if .key|test(\"ad|scan_half|video_speedup|fe_volume|guide\") then .value=\"0\" else . end)) else . end) catch $o")
+response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then response.json.replace(["content.switchs.app_ad.app_ad_enable", "content.switchs.app_ad.app_ad_duration", "content.switchs.ios_tech.kPreadAdHintSwitch", "content.switchs.ios_tech.ad_download", "content.switchs.m_qiyi_ios_tech.KFocusAdVideoPlayTimesIn4G"], [0, 0, 0, 0, 0])
 [Script]
 # >>>>>>>>>>>>>>> ✅ 0 ✅ <<<<<<<<<<<<<<
 
@@ -8122,7 +8123,6 @@ response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/control\/3\.0\/init_proxy
 # 通用控制,各tab页二楼
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺通用控制", timeout=60, requires_body=true
 # 通用控制：关闭 App 级广告总开关（防插屏/贴片，合并自可莉）
-response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/fusion\/3\.0\/common_switch\?/i then response.json.replace(["content.switchs.app_ad.app_ad_enable", "content.switchs.app_ad.app_ad_duration", "content.switchs.ios_tech.kPreadAdHintSwitch", "content.switchs.ios_tech.ad_download", "content.switchs.m_qiyi_ios_tech.KFocusAdVideoPlayTimesIn4G"], [0, 0, 0, 0, 0])
 # 底部tab、顶部tab
 response if ${url} ~= /^https?:\/\/iface2\.iqiyi\.com\/views\/3\.0\/(bottom_theme|home_top_menu)\?/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/cnftp.js") with enable=${aiqiyi_enable}, tag="爱奇艺底部tab、顶部tab", timeout=60, requires_body=true
 # 搜索框填充词
