@@ -154,6 +154,7 @@ DOMAIN, t7z.cupid.iqiyi.com, DIRECT     # 同上（必须排在 cupid 后缀 REJ
 | 本次 | 全量审计修复：① KFC 正则笔误 `res\.kfc\.com.\cn` → `res\.kfc\.com\.cn`（`\c` 是非法转义，规则一直失效）；② 修复遮蔽冲突——`mob.com`、`jiguang.cn` 的 DIRECT 豁免写在文件末尾，被前面的 REJECT 遮蔽永不生效，已前置（短信验证 `init/sdkapi/code.sms.mob.com`、极光认证 `sdk.verification/smartop-sdkapi.jiguang.cn`）；③ 复核 186 条冗余删除：真实域名拦截 0 丢失（仅 2 条不存在的 `-NO-DROP` 伪主机移除）。保留未改：约 20 条带引号的 URL-REGEX（疑似失效，但激活可能误杀业务，如快递100 核心接口）；69 处改写被 REJECT 遮蔽（REJECT 策略更强，无害）；`t7z.cupid.iqiyi.com` 的 SUFFIX 被前置 DIRECT 遮蔽（设计如此，开屏配置必须走 MITM） |
 | 本次 | 新增 NB助手开屏广告域 `DOMAIN-SUFFIX,api-dsp.8ziben.com`（+QUIC）。用户本地实测：拦截后开屏消失，不拦则出现 |
 | 本次 | 新增懂车帝开屏域 `DOMAIN-SUFFIX,api5-normal-sinfonlineb.dcarapi.com`（+QUIC）。用户实测拦截后开屏广告消失；qy-Ads-Rule 黑名单亦收录该主机。懂车帝其余 API 走 `api.dcarapi.com`（MITM 改写），故只拦该专用主机，不做 `dcarapi.com` 全域 REJECT |
+| 本次 | **修复豆包直播间打不开**：删除 `DOMAIN, lf9-cdn-tos.bytegecko.com, REJECT`（原 L2303，混在天神广告章节）。`bytegecko.com` 是字节壁虎 CDN，`lf-` 前缀 = Live Feed 直播拉流，属业务 CDN 而非广告域。豆包官方白名单明确列出 `*.bytegecko.com` 为必需域；上游作者在同类域 `lf-cdn-tos.bytescm.com` 上已承认误杀并注释整条（L6178、L1977），仅保留 `/obj/static/ad` 路径级拦截，却遗漏 bytegecko 同类规则 |
 
 ## 七、用户环境备注
 

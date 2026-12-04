@@ -2300,7 +2300,6 @@ DOMAIN-SUFFIX, p.tencentmind.com, REJECT
 # > 天神
 DOMAIN, track.tenjin.com, REJECT
 DOMAIN, track.tenjin.io, REJECT
-DOMAIN, lf9-cdn-tos.bytegecko.com, REJECT
 
 # > 天天看看
 DOMAIN-SUFFIX, biz5.kankan.com, REJECT
