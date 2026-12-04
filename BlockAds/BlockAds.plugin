@@ -2300,7 +2300,9 @@ DOMAIN-SUFFIX, p.tencentmind.com, REJECT
 # > 天神
 DOMAIN, track.tenjin.com, REJECT
 DOMAIN, track.tenjin.io, REJECT
-DOMAIN, lf9-cdn-tos.bytegecko.com, REJECT
+# 【2026-12-05】注销：lf9-cdn-tos.bytegecko.com 是字节壁虎 CDN 的直播拉流域（lf=Live Feed），
+# 豆包官方域名白名单明确列为必需域；放在天神广告章节属下上游误写
+# DOMAIN, lf9-cdn-tos.bytegecko.com, REJECT
 
 # > 天天看看
 DOMAIN-SUFFIX, biz5.kankan.com, REJECT
