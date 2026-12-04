@@ -2231,7 +2231,6 @@ DOMAIN-SUFFIX, ivy.pconline.com.cn, REJECT
 # hostname = acs.m.taobao.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com
 DOMAIN-SUFFIX,apoll.m.taobao.com, REJECT
 DOMAIN-SUFFIX,h-adashx.ut.taobao.com, REJECT
-DOMAIN-SUFFIX,w.m.taobao.com, REJECT
 DOMAIN-SUFFIX,re.m.taobao.com, REJECT
 DOMAIN-SUFFIX,agoodm.m.taobao.com, REJECT
 DOMAIN-SUFFIX,ai.taobao.com, REJECT
@@ -2246,8 +2245,6 @@ DOMAIN-SUFFIX,simba.m.taobao.com, REJECT
 DOMAIN-SUFFIX,srd.simba.taobao.com, REJECT
 DOMAIN-SUFFIX,temai.taobao.com, REJECT
 DOMAIN-SUFFIX,textlink.simba.taobao.com, REJECT
-DOMAIN-SUFFIX,unitacs.m.taobao.com, REJECT
-DOMAIN-SUFFIX,acs4baichuan.m.taobao.com, REJECT
 DOMAIN-SUFFIX,adashbc.ut.taobao.com, REJECT
 DOMAIN-SUFFIX,adash-c.ut.taobao.com, REJECT
 DOMAIN-SUFFIX,adashxgc.ut.taobao.com, REJECT
@@ -2466,7 +2463,6 @@ DOMAIN-SUFFIX,adtrack.ucweb.com, REJECT
 DOMAIN-SUFFIX,utp-dmp.ucweb.com, REJECT
 DOMAIN-SUFFIX,utp.ucweb.com, REJECT
 DOMAIN-SUFFIX,huichuan.sm.cn, REJECT
-DOMAIN-SUFFIX,ynuf.alipay.com, REJECT
 DOMAIN-SUFFIX,pdds.ucweb.com, REJECT
 DOMAIN-SUFFIX,js.union-wifi.com, REJECT
 DOMAIN-SUFFIX,qmlog.cn, REJECT
@@ -4260,7 +4256,6 @@ AND,((DOMAIN,jump.admobile.top),(PROTOCOL,QUIC)),REJECT
 
 # ===== 合并：飞猪（Feizhu/Feizhu.plugin，2026-11 抓包验证版）=====
 DOMAIN-SUFFIX,ad.fliggy.com,REJECT
-DOMAIN-SUFFIX,amdc.m.taobao.com,REJECT
 DOMAIN-SUFFIX,adashx.ut.fliggy.com,REJECT
 DOMAIN-SUFFIX,ad-track.fliggy.com,REJECT
 DOMAIN-SUFFIX,h-adashx.ut.fliggy.com,REJECT
@@ -4269,39 +4264,19 @@ DOMAIN,o.alicdn.com,REJECT
 DOMAIN,pigeon.alicdn.com,REJECT
 IP-CIDR,59.82.113.8/32,REJECT,no-resolve
 IP-CIDR,203.119.238.25/32,REJECT,no-resolve
-DOMAIN-SUFFIX,tanx.com,REJECT
 DOMAIN-SUFFIX,alimama.com,REJECT
 DOMAIN-SUFFIX,mobaders.com,REJECT
 DOMAIN-SUFFIX,mmstat.com,REJECT
-DOMAIN-SUFFIX,atanx.alicdn.com,REJECT
-DOMAIN,amdc-sibling.alipay.com.cn,REJECT
 URL-REGEX,^https?://tbexpand\.alicdn\.com/.*\.mp4,REJECT
-AND,((DOMAIN,tbexpand.alicdn.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,ad.fliggy.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,amdc.m.taobao.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,alimama.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,acs.m.fliggy.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,guide-acs.m.fliggy.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,market.m.taobao.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,dorangesource.alicdn.com),(PROTOCOL,QUIC)),REJECT
-DOMAIN-SUFFIX,ynuf.aliapp.org,REJECT
-AND,((DOMAIN-SUFFIX,ynuf.aliapp.org),(PROTOCOL,QUIC)),REJECT
 URL-REGEX,^https?://outfliggys\.m\.taobao\.com/[^\s]*/page/pcraft/pcraft/,REJECT
-URL-REGEX,^http://.+?/amdc/,REJECT
-AND,((DOMAIN-SUFFIX,fliggy.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,alibtrip.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN-SUFFIX,outfliggys.m.taobao.com),(PROTOCOL,QUIC)),REJECT
-AND,((DOMAIN,h5.wapa.taobao.com),(PROTOCOL,QUIC)),REJECT
 
 # ===== 合并：懂车帝（Dongchedi/Dongchedi.plugin，2026-11 抓包验证版）=====
 DOMAIN,v26-dcar-ad.dcarvod.com,REJECT
 DOMAIN-KEYWORD,-ad.dcarvod.com,REJECT
 AND,((DOMAIN,v26-dcar-ad.dcarvod.com),(PROTOCOL,QUIC)),REJECT
-DOMAIN-SUFFIX,miaozhen.com,REJECT
 DOMAIN-SUFFIX,ctrmi.cn,REJECT
-DOMAIN-SUFFIX,gridsumdissector.com,REJECT
 AND,((DOMAIN-SUFFIX,miaozhen.com),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,ctrmi.cn),(PROTOCOL,QUIC)),REJECT
 AND,((DOMAIN-SUFFIX,gridsumdissector.com),(PROTOCOL,QUIC)),REJECT
@@ -4310,7 +4285,6 @@ DOMAIN-SUFFIX,datasail-cn-beijing.dcarapi.com,REJECT
 # 懂车帝开屏（用户实测拦截后开屏广告消失；qy-Ads-Rule 黑名单亦收录该主机）
 DOMAIN-SUFFIX,api5-normal-sinfonlineb.dcarapi.com,REJECT
 AND,((DOMAIN-SUFFIX,api5-normal-sinfonlineb.dcarapi.com),(PROTOCOL,QUIC)),REJECT
-DOMAIN-SUFFIX,pangle.io,REJECT
 DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 
 # ===== 合并：百度网盘（BaiduNetdisk/BaiduNetdisk.plugin，2026-11 抓包验证版）=====
@@ -4322,11 +4296,9 @@ DOMAIN-SUFFIX,nuomi.com,REJECT
 AND,((DOMAIN-SUFFIX,nuomi.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN-SUFFIX,iggrowth.cn,REJECT
 AND,((DOMAIN-SUFFIX,iggrowth.cn),(PROTOCOL,QUIC)),REJECT
-DOMAIN-SUFFIX,1rtb.net,REJECT
 AND,((DOMAIN-SUFFIX,1rtb.net),(PROTOCOL,QUIC)),REJECT
 DOMAIN-SUFFIX,hpplay.cn,REJECT
 AND,((DOMAIN-SUFFIX,hpplay.cn),(PROTOCOL,QUIC)),REJECT
-DOMAIN-SUFFIX,eclick.baidu.com,REJECT
 AND,((DOMAIN-SUFFIX,eclick.baidu.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN-SUFFIX,oc.baidu.com,REJECT
 AND,((DOMAIN-SUFFIX,oc.baidu.com),(PROTOCOL,QUIC)),REJECT
