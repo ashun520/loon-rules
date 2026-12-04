@@ -6221,7 +6221,8 @@ request if ${url} ~= /^https?:\/\/app2\.autoimg\.cn\/apppdfs\//i then reject_img
 # hostname = webcast-open.douyin.com, beta-luna.douyin.com, ether-pack.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao?.com, sf*-fe-tos.pglstatp-toutiao.com, lf-cdn-tos.bytescm.com
 # 感谢【可莉】分享
 # 发现页面 正在直播
-request if ${url} ~= /^https:\/\/webcast-open\.douyin\.com\/webcast\/openapi\/feed\/\?/i then reject_dict(200)
+# 【2026-12-05】注销：该规则对 webcast-open.douyin.com 直接返回空 200，导致豆包对话里推荐的直播间打不开
+# request if ${url} ~= /^https:\/\/webcast-open\.douyin\.com\/webcast\/openapi\/feed\/\?/i then reject_dict(200)
 # 播放器界面 - 关联提示语及你关注的人喜欢了
 response if ${url} ~= /^https:\/\/beta-luna\.douyin\.com\/luna\/card\?/i then response.json.replace(["card_items[0].priority_display", "card_items[0].is_show", "preview_guide"], [false, false, null])
 # 歌曲详情 - 热门视频
